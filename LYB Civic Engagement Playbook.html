@@ -1,0 +1,1847 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Newark LYB Playbook — BCPI at Johns Hopkins</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,wght@0,300..700;1,300..400&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+/* ============================================
+   DESIGN TOKENS
+============================================ */
+:root, [data-theme="light"] {
+  --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+  --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+  --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+  --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+  --text-2xl: clamp(2rem, 1.2rem + 2.5vw, 3.5rem);
+  --text-3xl: clamp(2.5rem, 1rem + 4vw, 5rem);
+
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem;
+  --space-4: 1rem; --space-5: 1.25rem; --space-6: 1.5rem;
+  --space-8: 2rem; --space-10: 2.5rem; --space-12: 3rem;
+  --space-16: 4rem; --space-20: 5rem; --space-24: 6rem;
+
+  --color-bg: #f7f6f2;
+  --color-surface: #f9f8f5;
+  --color-surface-2: #fbfbf9;
+  --color-surface-offset: #f0ede8;
+  --color-surface-dynamic: #e6e4df;
+  --color-divider: #dcd9d5;
+  --color-border: #d4d1ca;
+
+  --color-text: #1e1c15;
+  --color-text-muted: #6b6965;
+  --color-text-faint: #b0aea9;
+  --color-text-inverse: #f9f8f4;
+
+  --color-primary: #01696f;
+  --color-primary-hover: #0c4e54;
+  --color-primary-active: #0f3638;
+  --color-primary-light: #e0eeec;
+  --color-primary-highlight: #cedcd8;
+
+  --color-accent: #c8501a;
+  --color-accent-light: #faf0eb;
+  --color-gold: #b08200;
+  --color-gold-light: #fdf7e3;
+
+  --color-success: #437a22;
+  --color-success-light: #eef5e9;
+  --color-purple: #6b3fa0;
+  --color-purple-light: #f3eefb;
+  --color-blue: #1a5f8a;
+  --color-blue-light: #e8f3fa;
+
+  --radius-sm: 0.375rem; --radius-md: 0.5rem;
+  --radius-lg: 0.75rem; --radius-xl: 1rem;
+  --radius-2xl: 1.5rem; --radius-full: 9999px;
+
+  --shadow-sm: 0 1px 3px oklch(0.2 0.01 80 / 0.06), 0 1px 2px oklch(0.2 0.01 80 / 0.04);
+  --shadow-md: 0 4px 12px oklch(0.2 0.01 80 / 0.08), 0 2px 4px oklch(0.2 0.01 80 / 0.04);
+  --shadow-lg: 0 12px 32px oklch(0.2 0.01 80 / 0.12), 0 4px 8px oklch(0.2 0.01 80 / 0.06);
+
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-body: 'DM Sans', 'Helvetica Neue', sans-serif;
+
+  --transition-interactive: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  --content-narrow: 640px; --content-default: 960px; --content-wide: 1280px;
+}
+
+[data-theme="dark"] {
+  --color-bg: #171614;
+  --color-surface: #1d1c19;
+  --color-surface-2: #222019;
+  --color-surface-offset: #1a1916;
+  --color-surface-dynamic: #2a2925;
+  --color-divider: #2e2c28;
+  --color-border: #3a3834;
+  --color-text: #d8d6d0;
+  --color-text-muted: #888580;
+  --color-text-faint: #5a5855;
+  --color-text-inverse: #1e1c15;
+  --color-primary: #4d9fa8;
+  --color-primary-hover: #3a8891;
+  --color-primary-active: #2a6e77;
+  --color-primary-light: #1e2f31;
+  --color-primary-highlight: #243535;
+  --color-accent: #e0724a;
+  --color-accent-light: #2d1a10;
+  --color-gold: #d4a420;
+  --color-gold-light: #2d2510;
+  --color-success: #6daa45;
+  --color-success-light: #1c2e12;
+  --color-purple: #9d72cc;
+  --color-purple-light: #221535;
+  --color-blue: #4d8fbf;
+  --color-blue-light: #102030;
+  --shadow-sm: 0 1px 3px oklch(0 0 0 / 0.25); --shadow-md: 0 4px 12px oklch(0 0 0 / 0.35); --shadow-lg: 0 12px 32px oklch(0 0 0 / 0.45);
+}
+
+/* ============================================
+   BASE RESET
+============================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-font-smoothing: antialiased; }
+body { min-height: 100dvh; font-family: var(--font-body); font-size: var(--text-base); color: var(--color-text); background-color: var(--color-bg); line-height: 1.65; }
+img, picture, svg { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, h4, h5 { text-wrap: balance; line-height: 1.15; font-family: var(--font-display); }
+p, li { text-wrap: pretty; }
+button { cursor: pointer; background: none; border: none; font: inherit; color: inherit; }
+a { color: inherit; text-decoration: none; }
+table { border-collapse: collapse; width: 100%; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* ============================================
+   LAYOUT
+============================================ */
+.container { max-width: var(--content-default); margin-inline: auto; padding-inline: var(--space-6); }
+.container--wide { max-width: var(--content-wide); margin-inline: auto; padding-inline: var(--space-6); }
+.container--narrow { max-width: var(--content-narrow); margin-inline: auto; padding-inline: var(--space-6); }
+
+/* ============================================
+   NAV
+============================================ */
+.site-nav {
+  position: sticky; top: 0; z-index: 100;
+  background: color-mix(in oklab, var(--color-bg) 92%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-divider);
+  padding-block: var(--space-3);
+}
+.nav-inner {
+  max-width: var(--content-wide); margin-inline: auto; padding-inline: var(--space-6);
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
+}
+.nav-logo {
+  display: flex; align-items: center; gap: var(--space-2);
+  font-size: var(--text-sm); font-weight: 600; letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.nav-logo svg { color: var(--color-primary); }
+.nav-links {
+  display: flex; align-items: center; gap: var(--space-1);
+  list-style: none; flex-wrap: wrap;
+}
+.nav-links a {
+  font-size: var(--text-xs); font-weight: 500; padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full); color: var(--color-text-muted);
+  transition: color var(--transition-interactive), background var(--transition-interactive);
+}
+.nav-links a:hover { color: var(--color-text); background: var(--color-surface-dynamic); }
+.nav-links a.active { color: var(--color-primary); background: var(--color-primary-light); }
+.nav-actions { display: flex; align-items: center; gap: var(--space-2); }
+.theme-toggle {
+  width: 36px; height: 36px; border-radius: var(--radius-full);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--color-text-muted);
+  transition: color var(--transition-interactive), background var(--transition-interactive);
+}
+.theme-toggle:hover { color: var(--color-text); background: var(--color-surface-dynamic); }
+
+/* ============================================
+   HERO
+============================================ */
+.hero {
+  padding-block: var(--space-20) var(--space-16);
+  background: linear-gradient(160deg, var(--color-bg) 0%, var(--color-surface-offset) 100%);
+  border-bottom: 1px solid var(--color-divider);
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2301696f' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+}
+.hero-inner { position: relative; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  padding: var(--space-1) var(--space-3); border-radius: var(--radius-full);
+  background: var(--color-primary-light); color: var(--color-primary);
+  font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.04em;
+  text-transform: uppercase; margin-bottom: var(--space-5);
+  border: 1px solid color-mix(in oklab, var(--color-primary) 20%, transparent);
+}
+.hero h1 {
+  font-size: var(--text-3xl); color: var(--color-text);
+  letter-spacing: -0.02em; margin-bottom: var(--space-6);
+  max-width: 16ch;
+}
+.hero h1 em { color: var(--color-primary); font-style: italic; }
+.hero-sub {
+  font-size: var(--text-lg); color: var(--color-text-muted);
+  max-width: 58ch; line-height: 1.6; margin-bottom: var(--space-8);
+}
+.hero-meta {
+  display: flex; flex-wrap: wrap; gap: var(--space-6);
+  padding-top: var(--space-8); border-top: 1px solid var(--color-divider);
+}
+.hero-meta-item { display: flex; flex-direction: column; gap: var(--space-1); }
+.hero-meta-label { font-size: var(--text-xs); font-weight: 600; color: var(--color-text-faint); text-transform: uppercase; letter-spacing: 0.06em; }
+.hero-meta-value { font-size: var(--text-sm); font-weight: 500; color: var(--color-text); }
+.hero-img {
+  width: 100%; max-height: 400px; object-fit: cover;
+  border-radius: var(--radius-2xl); margin-top: var(--space-10);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--color-border);
+}
+
+/* ============================================
+   SECTION STRUCTURE
+============================================ */
+.playbook-section {
+  padding-block: clamp(var(--space-16), 8vw, var(--space-24));
+  border-bottom: 1px solid var(--color-divider);
+  opacity: 0;
+  animation: section-reveal linear both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 60%;
+}
+@keyframes section-reveal { to { opacity: 1; } }
+.section-header { margin-bottom: var(--space-10); }
+.section-number {
+  font-size: var(--text-xs); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--color-primary); margin-bottom: var(--space-3);
+  display: flex; align-items: center; gap: var(--space-2);
+}
+.section-number::after { content: ''; flex: 1; height: 1px; background: var(--color-primary-highlight); max-width: 60px; }
+.section-title {
+  font-size: var(--text-2xl); color: var(--color-text);
+  letter-spacing: -0.02em; margin-bottom: var(--space-4);
+}
+.section-lead {
+  font-size: var(--text-lg); color: var(--color-text-muted);
+  max-width: 64ch; line-height: 1.6;
+}
+
+/* ============================================
+   CARDS
+============================================ */
+.card {
+  background: var(--color-surface); border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl); padding: var(--space-6);
+  box-shadow: var(--shadow-sm);
+}
+.card--accent-teal { border-top: 3px solid var(--color-primary); }
+.card--accent-orange { border-top: 3px solid var(--color-accent); }
+.card--accent-gold { border-top: 3px solid var(--color-gold); }
+.card--accent-purple { border-top: 3px solid var(--color-purple); }
+.card--accent-blue { border-top: 3px solid var(--color-blue); }
+.card--accent-green { border-top: 3px solid var(--color-success); }
+.card-icon {
+  width: 40px; height: 40px; border-radius: var(--radius-lg);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: var(--space-4); color: var(--color-primary);
+  background: var(--color-primary-light);
+}
+.card-icon--orange { color: var(--color-accent); background: var(--color-accent-light); }
+.card-icon--gold { color: var(--color-gold); background: var(--color-gold-light); }
+.card-icon--purple { color: var(--color-purple); background: var(--color-purple-light); }
+.card-icon--blue { color: var(--color-blue); background: var(--color-blue-light); }
+.card-icon--green { color: var(--color-success); background: var(--color-success-light); }
+.card-title {
+  font-size: var(--text-base); font-family: var(--font-body); font-weight: 700;
+  color: var(--color-text); margin-bottom: var(--space-2);
+}
+.card-body { font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.7; }
+
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: var(--space-4); }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: var(--space-4); }
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); gap: var(--space-4); }
+
+/* ============================================
+   CALLOUT / HIGHLIGHT
+============================================ */
+.callout {
+  background: var(--color-primary-light); border: 1px solid var(--color-primary-highlight);
+  border-radius: var(--radius-xl); padding: var(--space-6);
+  display: flex; gap: var(--space-4); align-items: flex-start;
+  margin-block: var(--space-8);
+}
+.callout--gold { background: var(--color-gold-light); border-color: color-mix(in oklab, var(--color-gold) 30%, transparent); }
+.callout--accent { background: var(--color-accent-light); border-color: color-mix(in oklab, var(--color-accent) 30%, transparent); }
+.callout-icon { color: var(--color-primary); flex-shrink: 0; margin-top: 2px; }
+.callout--gold .callout-icon { color: var(--color-gold); }
+.callout--accent .callout-icon { color: var(--color-accent); }
+.callout-text { font-size: var(--text-sm); color: var(--color-text); line-height: 1.7; }
+.callout-text strong { font-weight: 700; }
+
+/* ============================================
+   TIMELINE
+============================================ */
+.timeline { position: relative; padding-left: var(--space-8); }
+.timeline::before {
+  content: ''; position: absolute; left: 11px; top: 0; bottom: 0;
+  width: 2px; background: linear-gradient(to bottom, var(--color-primary), var(--color-primary-highlight));
+}
+.timeline-item { position: relative; padding-bottom: var(--space-8); }
+.timeline-item:last-child { padding-bottom: 0; }
+.timeline-dot {
+  position: absolute; left: calc(-1 * var(--space-8) + 3px);
+  top: 4px; width: 16px; height: 16px; border-radius: var(--radius-full);
+  background: var(--color-primary); border: 3px solid var(--color-bg);
+  box-shadow: 0 0 0 2px var(--color-primary);
+}
+.timeline-dot--milestone { background: var(--color-accent); box-shadow: 0 0 0 2px var(--color-accent); }
+.timeline-tag {
+  display: inline-block; font-size: var(--text-xs); font-weight: 700;
+  color: var(--color-primary); letter-spacing: 0.05em; text-transform: uppercase;
+  margin-bottom: var(--space-1);
+}
+.timeline-title { font-family: var(--font-body); font-size: var(--text-base); font-weight: 700; color: var(--color-text); margin-bottom: var(--space-2); }
+.timeline-body { font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.7; max-width: 62ch; }
+
+/* ============================================
+   PROCESS STEPS
+============================================ */
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+  gap: var(--space-4);
+  position: relative;
+}
+.process-step {
+  background: var(--color-surface); border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl); padding: var(--space-6);
+  position: relative; overflow: hidden;
+}
+.process-step::before {
+  content: attr(data-step);
+  position: absolute; top: var(--space-4); right: var(--space-4);
+  font-family: var(--font-display); font-size: 3.5rem; line-height: 1;
+  color: var(--color-primary); opacity: 0.07;
+  font-weight: 700;
+}
+.step-num {
+  width: 28px; height: 28px; border-radius: var(--radius-full);
+  background: var(--color-primary); color: var(--color-text-inverse);
+  font-size: var(--text-xs); font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: var(--space-3);
+}
+.step-title { font-family: var(--font-body); font-size: var(--text-sm); font-weight: 700; color: var(--color-text); margin-bottom: var(--space-2); }
+.step-body { font-size: var(--text-xs); color: var(--color-text-muted); line-height: 1.7; }
+.step-tag {
+  display: inline-block; margin-top: var(--space-3);
+  font-size: var(--text-xs); font-weight: 600; padding: 2px var(--space-2);
+  border-radius: var(--radius-full); background: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+/* ============================================
+   COMPARISON TABLE
+============================================ */
+.comparison-table { overflow-x: auto; border-radius: var(--radius-xl); box-shadow: var(--shadow-sm); border: 1px solid var(--color-border); }
+.comparison-table table { font-size: var(--text-sm); }
+.comparison-table th {
+  padding: var(--space-3) var(--space-4); text-align: left;
+  font-size: var(--text-xs); font-weight: 700; letter-spacing: 0.05em;
+  text-transform: uppercase; background: var(--color-surface-offset);
+  color: var(--color-text-muted); border-bottom: 1px solid var(--color-border);
+}
+.comparison-table td {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-divider); color: var(--color-text);
+  vertical-align: top;
+}
+.comparison-table tr:last-child td { border-bottom: none; }
+.comparison-table tr:hover td { background: var(--color-surface-offset); }
+.table-tag {
+  display: inline-block; font-size: var(--text-xs); font-weight: 600;
+  padding: 2px var(--space-2); border-radius: var(--radius-full);
+}
+.tag-success { background: var(--color-success-light); color: var(--color-success); }
+.tag-warning { background: var(--color-gold-light); color: var(--color-gold); }
+.tag-danger { background: var(--color-accent-light); color: var(--color-accent); }
+.tag-info { background: var(--color-blue-light); color: var(--color-blue); }
+.tag-primary { background: var(--color-primary-light); color: var(--color-primary); }
+.tag-purple { background: var(--color-purple-light); color: var(--color-purple); }
+
+/* ============================================
+   METRICS / KPI CARDS
+============================================ */
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr)); gap: var(--space-4); }
+.kpi-card {
+  background: var(--color-surface); border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl); padding: var(--space-5);
+  box-shadow: var(--shadow-sm); text-align: center;
+}
+.kpi-value {
+  font-family: var(--font-display); font-size: var(--text-2xl);
+  color: var(--color-primary); letter-spacing: -0.02em;
+  line-height: 1; margin-bottom: var(--space-2);
+}
+.kpi-label { font-size: var(--text-xs); font-weight: 600; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.kpi-sub { font-size: var(--text-xs); color: var(--color-text-faint); margin-top: var(--space-1); }
+
+/* ============================================
+   CHART CONTAINER
+============================================ */
+.chart-container {
+  background: var(--color-surface); border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl); padding: var(--space-6); box-shadow: var(--shadow-sm);
+}
+.chart-title { font-family: var(--font-body); font-size: var(--text-sm); font-weight: 700; color: var(--color-text); margin-bottom: var(--space-1); }
+.chart-sub { font-size: var(--text-xs); color: var(--color-text-muted); margin-bottom: var(--space-5); }
+.chart-wrap { position: relative; height: 280px; }
+
+/* ============================================
+   LEVER / FRAMEWORK CARDS (SYSTEMS SECTION)
+============================================ */
+.lever-grid { display: grid; gap: var(--space-3); }
+.lever-item {
+  display: flex; gap: var(--space-4); align-items: flex-start;
+  background: var(--color-surface); border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg); padding: var(--space-4);
+}
+.lever-rank {
+  flex-shrink: 0; width: 32px; height: 32px; border-radius: var(--radius-md);
+  background: var(--color-primary); color: var(--color-text-inverse);
+  font-size: var(--text-xs); font-weight: 800; display: flex; align-items: center; justify-content: center;
+}
+.lever-content h4 { font-family: var(--font-body); font-size: var(--text-sm); font-weight: 700; color: var(--color-text); margin-bottom: var(--space-1); }
+.lever-content p { font-size: var(--text-xs); color: var(--color-text-muted); line-height: 1.65; }
+
+/* ============================================
+   SUSTAINABILITY SPECTRUM
+============================================ */
+.spectrum-bar {
+  display: flex; border-radius: var(--radius-lg); overflow: hidden;
+  height: 40px; box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-border);
+  margin-block: var(--space-6);
+}
+.spectrum-segment {
+  display: flex; align-items: center; justify-content: center;
+  font-size: var(--text-xs); font-weight: 700; color: white;
+  flex: 1; cursor: default; position: relative;
+  transition: flex var(--transition-interactive);
+}
+.spectrum-segment:hover { flex: 2; }
+.spectrum-labels { display: flex; justify-content: space-between; font-size: var(--text-xs); color: var(--color-text-muted); }
+
+/* ============================================
+   ROLES TABLE
+============================================ */
+.roles-list { display: grid; gap: var(--space-3); }
+.role-item {
+  display: flex; gap: var(--space-4);
+  background: var(--color-surface); border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg); padding: var(--space-4); align-items: flex-start;
+}
+.role-badge {
+  flex-shrink: 0; padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full); font-size: var(--text-xs); font-weight: 700;
+  white-space: nowrap;
+}
+.role-content h4 { font-family: var(--font-body); font-size: var(--text-sm); font-weight: 700; color: var(--color-text); margin-bottom: var(--space-1); }
+.role-content p { font-size: var(--text-xs); color: var(--color-text-muted); line-height: 1.65; }
+
+/* ============================================
+   CASE STUDY CARDS
+============================================ */
+.case-card {
+  background: var(--color-surface); border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl); overflow: hidden; box-shadow: var(--shadow-sm);
+}
+.case-card-header {
+  padding: var(--space-5) var(--space-6);
+  display: flex; justify-content: space-between; align-items: flex-start;
+}
+.case-card-city { font-family: var(--font-display); font-size: var(--text-xl); color: var(--color-text); }
+.case-card-body { padding: 0 var(--space-6) var(--space-6); }
+.case-card-body p { font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.7; margin-bottom: var(--space-4); }
+.case-lessons { display: grid; gap: var(--space-2); }
+.case-lesson {
+  display: flex; gap: var(--space-2); align-items: flex-start;
+  font-size: var(--text-xs); color: var(--color-text-muted);
+}
+.case-lesson::before { content: '→'; color: var(--color-primary); flex-shrink: 0; font-weight: 700; }
+.case-divider { height: 1px; background: var(--color-divider); margin-inline: var(--space-6); margin-bottom: var(--space-5); }
+.case-outcome-bar {
+  display: flex; flex-wrap: wrap; gap: var(--space-2);
+  padding: var(--space-4) var(--space-6);
+  background: var(--color-surface-offset);
+  border-top: 1px solid var(--color-divider);
+}
+.case-outcome { font-size: var(--text-xs); color: var(--color-text-muted); }
+.case-outcome strong { color: var(--color-text); }
+
+/* ============================================
+   EVALUATION FRAMEWORK
+============================================ */
+.eval-levels { display: grid; gap: var(--space-4); }
+.eval-level {
+  display: grid; grid-template-columns: auto 1fr;
+  gap: var(--space-4); align-items: start;
+  background: var(--color-surface); border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl); padding: var(--space-5);
+}
+.eval-level-label {
+  writing-mode: vertical-lr; transform: rotate(180deg);
+  font-size: var(--text-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--color-text-faint); padding-block: var(--space-2);
+}
+.eval-metrics { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.eval-metric {
+  background: var(--color-surface-offset); border: 1px solid var(--color-border);
+  border-radius: var(--radius-md); padding: var(--space-2) var(--space-3);
+  font-size: var(--text-xs); color: var(--color-text);
+}
+.eval-level-title { font-family: var(--font-body); font-size: var(--text-sm); font-weight: 700; color: var(--color-text); margin-bottom: var(--space-3); }
+
+/* ============================================
+   FAILURE MODE CARDS
+============================================ */
+.failure-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: var(--space-4); }
+.failure-card {
+  background: var(--color-surface); border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl); padding: var(--space-5); position: relative;
+}
+.failure-number {
+  font-family: var(--font-display); font-size: 3rem; line-height: 1;
+  color: var(--color-accent); opacity: 0.15;
+  position: absolute; top: var(--space-3); right: var(--space-4);
+}
+.failure-title { font-family: var(--font-body); font-size: var(--text-sm); font-weight: 700; color: var(--color-accent); margin-bottom: var(--space-2); }
+.failure-body { font-size: var(--text-xs); color: var(--color-text-muted); line-height: 1.7; }
+.failure-fix {
+  margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--color-divider);
+  font-size: var(--text-xs); color: var(--color-success); font-weight: 600;
+}
+.failure-fix::before { content: '✓ Fix: '; }
+
+/* ============================================
+   ACCORDION
+============================================ */
+.accordion { display: grid; gap: var(--space-2); }
+.accordion-item { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; }
+.accordion-trigger {
+  width: 100%; display: flex; justify-content: space-between; align-items: center;
+  padding: var(--space-4) var(--space-5); text-align: left; cursor: pointer;
+  font-size: var(--text-sm); font-weight: 600; color: var(--color-text);
+  transition: background var(--transition-interactive);
+  gap: var(--space-4);
+}
+.accordion-trigger:hover { background: var(--color-surface-offset); }
+.accordion-trigger[aria-expanded="true"] { color: var(--color-primary); }
+.accordion-trigger .acc-icon { flex-shrink: 0; transition: transform var(--transition-interactive); color: var(--color-text-muted); }
+.accordion-trigger[aria-expanded="true"] .acc-icon { transform: rotate(180deg); color: var(--color-primary); }
+.accordion-body { display: none; padding: 0 var(--space-5) var(--space-5); font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.7; }
+.accordion-body.open { display: block; }
+.accordion-body ul { padding-left: var(--space-5); display: grid; gap: var(--space-1); margin-top: var(--space-3); }
+.accordion-body li::marker { color: var(--color-primary); }
+
+/* ============================================
+   REPLICATION CHECKLIST
+============================================ */
+.checklist { display: grid; gap: var(--space-2); }
+.check-item {
+  display: flex; gap: var(--space-3); align-items: flex-start;
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface); border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg); cursor: pointer;
+  transition: background var(--transition-interactive), border-color var(--transition-interactive);
+}
+.check-item:hover { background: var(--color-surface-offset); }
+.check-item.checked { background: var(--color-primary-light); border-color: var(--color-primary-highlight); }
+.check-box {
+  width: 18px; height: 18px; flex-shrink: 0; margin-top: 2px;
+  border: 2px solid var(--color-border); border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  transition: background var(--transition-interactive), border-color var(--transition-interactive);
+}
+.check-item.checked .check-box { background: var(--color-primary); border-color: var(--color-primary); }
+.check-item.checked .check-box svg { display: block; }
+.check-box svg { display: none; color: white; }
+.check-label { font-size: var(--text-sm); color: var(--color-text); line-height: 1.5; }
+.check-item.checked .check-label { color: var(--color-text-muted); text-decoration: line-through; }
+.check-phase { font-size: var(--text-xs); color: var(--color-primary); font-weight: 600; }
+
+/* ============================================
+   FOOTER
+============================================ */
+.site-footer {
+  background: var(--color-surface); border-top: 1px solid var(--color-divider);
+  padding-block: var(--space-12);
+}
+.footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: var(--space-8); }
+.footer-brand .footer-logo { font-family: var(--font-display); font-size: var(--text-lg); color: var(--color-text); margin-bottom: var(--space-2); }
+.footer-brand p { font-size: var(--text-xs); color: var(--color-text-muted); max-width: 36ch; }
+.footer-links { display: flex; flex-direction: column; gap: var(--space-2); }
+.footer-links a { font-size: var(--text-xs); color: var(--color-text-muted); transition: color var(--transition-interactive); }
+.footer-links a:hover { color: var(--color-primary); }
+.footer-note { font-size: var(--text-xs); color: var(--color-text-faint); padding-top: var(--space-8); border-top: 1px solid var(--color-divider); margin-top: var(--space-8); }
+
+/* ============================================
+   PROGRESS BAR (reading indicator)
+============================================ */
+.reading-progress {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  height: 3px; background: transparent;
+}
+.reading-progress-fill {
+  height: 100%; background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+  width: 0%; transition: width 0.1s linear;
+}
+
+/* ============================================
+   UTILITY
+============================================ */
+.text-center { text-align: center; }
+.mt-4 { margin-top: var(--space-4); }
+.mt-6 { margin-top: var(--space-6); }
+.mt-8 { margin-top: var(--space-8); }
+.mt-10 { margin-top: var(--space-10); }
+.mb-2 { margin-bottom: var(--space-2); }
+.mb-4 { margin-bottom: var(--space-4); }
+.mb-6 { margin-bottom: var(--space-6); }
+.divider { height: 1px; background: var(--color-divider); margin-block: var(--space-8); }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8); align-items: start; }
+@media (max-width: 700px) { .two-col { grid-template-columns: 1fr; } }
+
+/* ============================================
+   MOBILE
+============================================ */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hero h1 { max-width: none; }
+  .two-col { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- Reading Progress -->
+<div class="reading-progress" role="progressbar" aria-label="Reading progress">
+  <div class="reading-progress-fill" id="reading-progress"></div>
+</div>
+
+<!-- NAV -->
+<nav class="site-nav" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+        <polyline points="9 22 9 12 15 12 15 22"/>
+      </svg>
+      <span>Newark LYB Playbook</span>
+    </a>
+    <ul class="nav-links" role="list">
+      <li><a href="#sustainability">Sustainability</a></li>
+      <li><a href="#capabilities">Capabilities</a></li>
+      <li><a href="#operations">Operations</a></li>
+      <li><a href="#metrics">Metrics</a></li>
+      <li><a href="#cases">Case Studies</a></li>
+      <li><a href="#systems">Systems</a></li>
+      <li><a href="#replication">Replicate</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" data-theme-toggle aria-label="Switch to dark mode">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-badge">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg>
+        Bloomberg Center for Public Innovation · Johns Hopkins University
+      </div>
+      <h1>Building Civic Engagement <em>Capacity</em> in City Hall</h1>
+      <p class="hero-sub">How Newark Sustained Love Your Block Beyond the Grant Cycle — A Systems-Level Playbook for Cities</p>
+      <div class="hero-meta">
+        <div class="hero-meta-item">
+          <span class="hero-meta-label">Program</span>
+          <span class="hero-meta-value">Love Your Block, Newark</span>
+        </div>
+        <div class="hero-meta-item">
+          <span class="hero-meta-label">Duration</span>
+          <span class="hero-meta-value">7+ Years (2017–2026)</span>
+        </div>
+        <div class="hero-meta-item">
+          <span class="hero-meta-label">Policy Status</span>
+          <span class="hero-meta-value">Ordinance Adopted (Ord. 19-0886)</span>
+        </div>
+        <div class="hero-meta-item">
+          <span class="hero-meta-label">Grant Max</span>
+          <span class="hero-meta-value">$5,000 per project</span>
+        </div>
+        <div class="hero-meta-item">
+          <span class="hero-meta-label">Focus, 2026</span>
+          <span class="hero-meta-value">Climate Resilience</span>
+        </div>
+      </div>
+    </div>
+    <img src="https://user-gen-media-assets.s3.amazonaws.com/gemini_images/a3dbe0f3-de00-4691-8d88-b57ae3e77c28.png"
+      alt="Illustration of Newark residents engaging in community improvement projects across city blocks"
+      width="1200" height="400" class="hero-img" loading="eager">
+  </div>
+</header>
+
+<!-- ============ SECTION 1: SUSTAINABILITY ============ -->
+<section class="playbook-section" id="sustainability">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-number">Section 01 · Framework</div>
+      <h2 class="section-title">What Sustains Civic Engagement Programs</h2>
+      <p class="section-lead">Most cities run Love Your Block for 1–2 grant cycles. Newark ran it for 7+ years and formalized it into law. Five interconnected factors explain the difference.</p>
+    </div>
+
+    <!-- 5 sustainability pillars -->
+    <div class="grid-2 mt-8">
+      <div class="card card--accent-teal">
+        <div class="card-icon"><i data-lucide="landmark" style="width:20px;height:20px;"></i></div>
+        <div class="card-title">1. Policy Formalization</div>
+        <div class="card-body">Newark codified LYB in municipal ordinance (Ord. 19-0886), amending Title II Administration to establish the Mini-Grants Program permanently. This moved the program from mayoral priority to legal institution — insulated from leadership transitions and annual budget debates. It created a mandate rather than a discretionary allocation.</div>
+      </div>
+      <div class="card card--accent-orange">
+        <div class="card-icon card-icon--orange"><i data-lucide="dollar-sign" style="width:20px;height:20px;"></i></div>
+        <div class="card-title">2. Budget Integration</div>
+        <div class="card-body">After Cities of Service seed funding ended, Newark absorbed LYB into city operational budgets through the Office of Sustainability, Resilience & Community Transformation. Reimbursement-based grants (up to $5,000) reduced upfront fiscal risk. The program was not treated as a grant line-item but as a core city service delivery mechanism.</div>
+      </div>
+      <div class="card card--accent-gold">
+        <div class="card-icon card-icon--gold"><i data-lucide="users" style="width:20px;height:20px;"></i></div>
+        <div class="card-title">3. Distributed Leadership</div>
+        <div class="card-body">Rather than a single champion, Newark embedded LYB across multiple offices: the Mayor's office, the Office of Sustainability (led by Chief Sustainability Officer Nicole Hewitt-Cabral), and the Newark Public Library as a community access point. Distributed ownership prevents organizational single-points-of-failure when staff turn over.</div>
+      </div>
+      <div class="card card--accent-purple">
+        <div class="card-icon card-icon--purple"><i data-lucide="repeat" style="width:20px;height:20px;"></i></div>
+        <div class="card-title">4. Strategic Reinvention</div>
+        <div class="card-body">Newark did not freeze LYB in its original form. The 2026 cohort pivoted to climate resilience — focusing on urban heat, tree canopy, and stormwater — responding to Newark's specific environmental vulnerabilities (including Hurricane Ida impacts). Programs that evolve to address current priorities build new coalitions and remain relevant to city leadership.</div>
+      </div>
+      <div class="card card--accent-blue">
+        <div class="card-icon card-icon--blue"><i data-lucide="heart" style="width:20px;height:20px;"></i></div>
+        <div class="card-title">5. Resident Demand as Political Capital</div>
+        <div class="card-body">Sustained community demand is itself a sustainability driver. LYB's annual celebration events, grantee cohorts, and peer mentorship networks created a constituency of residents invested in the program's continuation. This community-level demand insulates programs from internal bureaucratic pressures to cut "soft" services.</div>
+      </div>
+      <div class="card card--accent-green">
+        <div class="card-icon card-icon--green"><i data-lucide="layers" style="width:20px;height:20px;"></i></div>
+        <div class="card-title">6. Institutional Redundancy</div>
+        <div class="card-body">LYB in Newark is operationally supported across departments (sustainability, volunteer coordination, public library), not siloed in one unit. This creates "redundant institutionalization" — the program survives any one department's restructuring. The Newark Public Library serves as an independent civic anchor, providing application support and community outreach independently of City Hall.</div>
+      </div>
+    </div>
+
+    <!-- Sustainability Spectrum -->
+    <div class="mt-10">
+      <h3 style="font-family:var(--font-body);font-size:var(--text-base);font-weight:700;color:var(--color-text);margin-bottom:var(--space-2);">The Program Sustainability Spectrum</h3>
+      <p style="font-size:var(--text-sm);color:var(--color-text-muted);margin-bottom:var(--space-4);">Where Newark sits vs. typical cities after 2–3 grant cycles</p>
+      <div class="spectrum-bar">
+        <div class="spectrum-segment" style="background:#c0392b;" title="Discontinued after grant">Discontinued</div>
+        <div class="spectrum-segment" style="background:#e67e22;" title="Dependent on external funding">Grant-Dependent</div>
+        <div class="spectrum-segment" style="background:#d4ac0d;" title="Staff champion holds it together">Champion-Reliant</div>
+        <div class="spectrum-segment" style="background:#27ae60;" title="Budgeted city program">Budgeted Program</div>
+        <div class="spectrum-segment" style="background:#01696f;flex:2;" title="Newark: Legislated + multi-dept + evolving">← Newark: Legislated & Embedded</div>
+      </div>
+      <div class="spectrum-labels">
+        <span>Most cities end here</span>
+        <span>Few reach here</span>
+        <span style="color:var(--color-primary);font-weight:600;">Newark →</span>
+      </div>
+    </div>
+
+    <!-- Why Programs Die -->
+    <div class="mt-10">
+      <h3 style="font-family:var(--font-body);font-size:var(--text-base);font-weight:700;color:var(--color-text);margin-bottom:var(--space-6);">The 5 Failure Modes — Why Programs Don't Last</h3>
+      <div class="failure-grid">
+        <div class="failure-card">
+          <div class="failure-number">01</div>
+          <div class="failure-title">Funder Dependency</div>
+          <div class="failure-body">Program built entirely around external grant with no city budget transition plan. When the grant ends, the program ends.</div>
+          <div class="failure-fix">Design a sunset-to-baseline transition strategy in Year 1, building city budget lines progressively.</div>
+        </div>
+        <div class="failure-card">
+          <div class="failure-number">02</div>
+          <div class="failure-title">Single Champion Risk</div>
+          <div class="failure-body">One passionate staff member or political appointee drives everything. When they leave or are reassigned, institutional knowledge and relationships disappear.</div>
+          <div class="failure-fix">Embed program knowledge in systems (SOPs, data platforms), not just people. Create a cross-departmental steering group.</div>
+        </div>
+        <div class="failure-card">
+          <div class="failure-number">03</div>
+          <div class="failure-title">Operational Complexity Without Capacity</div>
+          <div class="failure-body">Grant reimbursements, volunteer coordination, and project oversight require real staff hours. Understaffed programs collapse under administrative weight.</div>
+          <div class="failure-fix">Dedicate 0.5–1 FTE minimum per program cohort. Use fellows or paid part-time staff to scale without permanent headcount.</div>
+        </div>
+        <div class="failure-card">
+          <div class="failure-number">04</div>
+          <div class="failure-title">Program Calcification</div>
+          <div class="failure-body">City runs the exact same program design for 5 years without adapting to new priorities, new funders, or new community needs. Loses political relevance.</div>
+          <div class="failure-fix">Conduct annual strategic alignment reviews. Tie program themes to current mayoral priorities (climate, housing, economic development).</div>
+        </div>
+        <div class="failure-card">
+          <div class="failure-number">05</div>
+          <div class="failure-title">No Community Ownership</div>
+          <div class="failure-body">Program is city-delivered rather than community-led. Residents are passive recipients. When the city loses interest, no community constituency pushes back.</div>
+          <div class="failure-fix">Build resident alumni networks, mentorship programs, and recognition events that create a self-sustaining community of practitioners.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout mt-8">
+      <div class="callout-icon"><i data-lucide="info" style="width:20px;height:20px;"></i></div>
+      <div class="callout-text"><strong>Key insight:</strong> Sustainability is not a single decision — it is the cumulative result of many small institutionalization moves over time: adding a staff role here, passing a resolution there, weaving the program into a new strategic priority. Newark's ordinance was the capstone of years of quieter embedding, not a sudden act.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 2: CAPABILITIES ============ -->
+<section class="playbook-section" id="capabilities">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-number">Section 02 · Infrastructure</div>
+      <h2 class="section-title">City Capabilities & Internal Infrastructure</h2>
+      <p class="section-lead">Running a sustained civic engagement program is not just a community relations function. It requires discrete internal capabilities that must be built deliberately inside City Hall.</p>
+    </div>
+
+    <!-- Staff Roles -->
+    <h3 style="font-family:var(--font-body);font-size:var(--text-base);font-weight:700;color:var(--color-text);margin-bottom:var(--space-5);">Required Staff Roles & Responsibilities</h3>
+    <div class="roles-list">
+      <div class="role-item">
+        <span class="role-badge" style="background:var(--color-primary-light);color:var(--color-primary);">City Lead</span>
+        <div class="role-content">
+          <h4>Program Director / City Lead</h4>
+          <p>Senior staff (typically in Mayor's Office or relevant Dept.) who owns political relationships, approves grant awards, and ensures cross-departmental coordination. In Newark, this role is embedded in the Office of Sustainability, Resilience & Community Transformation. Must have direct access to the Mayor's agenda to keep program aligned with top priorities.</p>
+        </div>
+      </div>
+      <div class="role-item">
+        <span class="role-badge" style="background:var(--color-blue-light);color:var(--color-blue);">CSO</span>
+        <div class="role-content">
+          <h4>Chief Sustainability Officer (or equivalent senior champion)</h4>
+          <p>In Newark, Nicole Hewitt-Cabral leads the office overseeing LYB 2026. A senior official with cross-departmental authority signals institutional seriousness. Cities without a CSO can assign an Assistant Mayor or Deputy Director. This role provides the executive sponsor layer that shields the program from mid-level bureaucratic resistance.</p>
+        </div>
+      </div>
+      <div class="role-item">
+        <span class="role-badge" style="background:var(--color-accent-light);color:var(--color-accent);">Fellow</span>
+        <div class="role-content">
+          <h4>LYB Fellow</h4>
+          <p>Day-to-day operational backbone. Coordinates application workshops, manages grantee relationships, processes reimbursements, and does neighborhood outreach. Newark has sustained this staffing layer by embedding equivalent capacity in the city's volunteer coordination infrastructure. This is the role most cities underinvest in — leading to administrative collapse.</p>
+        </div>
+      </div>
+      <div class="role-item">
+        <span class="role-badge" style="background:var(--color-success-light);color:var(--color-success);">Grants</span>
+        <div class="role-content">
+          <h4>Grant Administrator / Finance Liaison</h4>
+          <p>Manages reimbursement paperwork, expense verification, and financial compliance. The reimbursement model (vs. advance disbursement) requires a city finance staff member who can process requests within 2–3 weeks. Slow reimbursements are a leading cause of resident disengagement. This role must be identified and trained before program launch, not after.</p>
+        </div>
+      </div>
+      <div class="role-item">
+        <span class="role-badge" style="background:var(--color-purple-light);color:var(--color-purple);">Cross-Dept</span>
+        <div class="role-content">
+          <h4>Cross-Departmental Liaisons</h4>
+          <p>Representatives from Public Works, Parks & Recreation, Planning, and Housing who can support residents in navigating permits, accessing city resources, and implementing projects that touch city-owned property. In Newark, the Public Library serves a quasi-liaison role, providing application support and workshop space independently of City Hall. Formal liaison roles should be designated, not assumed.</p>
+        </div>
+      </div>
+      <div class="role-item">
+        <span class="role-badge" style="background:var(--color-gold-light);color:var(--color-gold);">Eval</span>
+        <div class="role-content">
+          <h4>Evaluation & Data Staff</h4>
+          <p>Track participation, demographics, project completion, and long-term neighborhood impact. Often shared with a city's data or performance management office. Best practice (from cities like New Orleans and Baltimore) is to co-design metrics with community members in Year 1 to ensure measurement captures what communities actually value, not just what is easy to count.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skills Matrix -->
+    <div class="mt-10">
+      <h3 style="font-family:var(--font-body);font-size:var(--text-base);font-weight:700;color:var(--color-text);margin-bottom:var(--space-5);">Core Competency Stack for City Staff</h3>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon"><i data-lucide="message-circle" style="width:20px;height:20px;"></i></div>
+          <div class="card-title">Community Engagement</div>
+          <div class="card-body">Outreach to non-traditional participants (NHA residents, youth, newcomers), facilitation of multilingual workshops, managing expectations without over-promising, building authentic (not transactional) relationships.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon"><i data-lucide="clipboard-list" style="width:20px;height:20px;"></i></div>
+          <div class="card-title">Program Management</div>
+          <div class="card-body">Grant cycle workflow management, reimbursement processing, project monitoring, timeline management, risk identification. Requires both project management skills and city procurement knowledge.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon"><i data-lucide="bar-chart-2" style="width:20px;height:20px;"></i></div>
+          <div class="card-title">Data & Evaluation</div>
+          <div class="card-body">Designing participatory metrics, managing simple databases (ArcGIS StoryMaps are used in LYB programs), producing annual impact reports that can be shared with council and funders to make the case for continued investment.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon"><i data-lucide="navigation" style="width:20px;height:20px;"></i></div>
+          <div class="card-title">Systems Navigation</div>
+          <div class="card-body">Ability to help residents navigate city permitting, procurement rules, and departmental processes. A key value-add of city-run programs over NGO-run programs — the city employee can expedite city-side processes.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon"><i data-lucide="megaphone" style="width:20px;height:20px;"></i></div>
+          <div class="card-title">Communications & Storytelling</div>
+          <div class="card-body">Producing compelling annual reports, social media content, and celebration events that sustain visibility and build the constituent base. LYB's annual Celebration Event (e.g., Feb 11, 2026) is a deliberate community-building and media moment.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon"><i data-lucide="handshake" style="width:20px;height:20px;"></i></div>
+          <div class="card-title">Partnership Development</div>
+          <div class="card-body">Building and maintaining relationships with anchor institutions (libraries, universities, CDFIs), philanthropic funders, community organizations, and peer cities. Newark's relationship with Cities of Service and BCPI created continuous learning loops beyond local capacity.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Org Structure -->
+    <div class="mt-10">
+      <h3 style="font-family:var(--font-body);font-size:var(--text-base);font-weight:700;color:var(--color-text);margin-bottom:var(--space-5);">Newark's Multi-Layer Institutional Structure</h3>
+      <div class="chart-container">
+        <div class="chart-title">Institutional Embedding Model (Newark LYB)</div>
+        <div class="chart-sub">How LYB is embedded across multiple City Hall layers — creating resilience against single-point failures</div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Layer</th>
+                <th>Entity</th>
+                <th>Role in LYB</th>
+                <th>Why It Matters for Sustainability</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Political</strong></td><td>Mayor Ras Baraka / CSO</td><td>Public launch, press events, strategic alignment</td><td>Signals legitimacy; connects to mayoral agenda (climate, equity)</td></tr>
+              <tr><td><strong>Administrative</strong></td><td>Office of Sustainability, Resilience & Community Transformation</td><td>Owns program; processes grants; staff management</td><td>Formal departmental home — survives mayor transitions if dept. survives</td></tr>
+              <tr><td><strong>Legal</strong></td><td>City Ordinance 19-0886</td><td>Legal mandate for the Mini-Grants Program</td><td>Highest protection — requires council vote to eliminate</td></tr>
+              <tr><td><strong>Civic Anchor</strong></td><td>Newark Public Library</td><td>Workshop host; application support; outreach</td><td>Independent institution; survives any city government changes</td></tr>
+              <tr><td><strong>Network</strong></td><td>Cities of Service / BCPI</td><td>Technical assistance; peer learning; national visibility</td><td>External accountability and knowledge infusion keeps program improving</td></tr>
+              <tr><td><strong>Community</strong></td><td>Grantee Alumni / Mentorship Network</td><td>Peer support for new grantees; constituency building</td><td>Grassroots demand creates political cost to cutting the program</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout callout--gold mt-8">
+      <div class="callout-icon"><i data-lucide="lightbulb" style="width:20px;height:20px;"></i></div>
+      <div class="callout-text"><strong>Design principle:</strong> City capabilities are not just staff skills — they are organizational habits, data systems, process documentation, and relationships that persist across staff transitions. The goal is to encode capacity in the institution, not just in individuals. Standard operating procedures, digital grant management tools, and institutional memory documents are as important as individual competencies.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 3: OPERATIONS ============ -->
+<section class="playbook-section" id="operations">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-number">Section 03 · How-To</div>
+      <h2 class="section-title">Operationalizing Love Your Block</h2>
+      <p class="section-lead">The annual operating cycle, grant workflow, and stakeholder coordination model that Newark has refined over seven cohorts.</p>
+    </div>
+
+    <!-- Annual Cycle -->
+    <h3 style="font-family:var(--font-body);font-size:var(--text-base);font-weight:700;color:var(--color-text);margin-bottom:var(--space-6);">The LYB Annual Operating Cycle (Newark 2026 Model)</h3>
+    <div class="process-grid">
+      <div class="process-step" data-step="1">
+        <div class="step-num">1</div>
+        <div class="step-title">Program Design & Launch (Nov–Jan)</div>
+        <div class="step-body">Annual strategic alignment: What is this year's theme? (e.g., climate resilience in 2026). Application published Dec 1. Celebration of prior year on Feb 11. Design grant criteria, eligibility, and priority populations (first-time, youth-led, NHA residents).</div>
+        <span class="step-tag">Pre-Season</span>
+      </div>
+      <div class="process-step" data-step="2">
+        <div class="step-num">2</div>
+        <div class="step-title">Community Outreach & Brainstorming (Feb–Mar)</div>
+        <div class="step-body">Application portal opens Feb 14. In-person orientation and brainstorming sessions (4–6 sessions at community venues). Grant writing workshops at Library branches. "Open office hours" model for application support. Multilingual outreach. Partnership with community-based organizations for trusted messenger reach.</div>
+        <span class="step-tag">Outreach</span>
+      </div>
+      <div class="process-step" data-step="3">
+        <div class="step-num">3</div>
+        <div class="step-title">Application Review & Award (Apr)</div>
+        <div class="step-body">Rolling grant decisions as applications received (2026 model), until funds exhausted. Equity scoring: first-time applicants, youth-led, NHA residents get priority consideration. Public announcement of grantees (May 1). Panel review including community members recommended by National Civic League model.</div>
+        <span class="step-tag">Selection</span>
+      </div>
+      <div class="process-step" data-step="4">
+        <div class="step-num">4</div>
+        <div class="step-title">Project Implementation (May–Sep)</div>
+        <div class="step-body">Grantee orientation workshop (May 6). Extended 4-month implementation window (May–Sep 2). Mentorship program: experienced grantees paired with first-timers. City departmental liaisons available for permit support. Mid-project check-ins by program staff. Reimbursement processing upon receipt of expense documentation.</div>
+        <span class="step-tag">Implementation</span>
+      </div>
+      <div class="process-step" data-step="5">
+        <div class="step-num">5</div>
+        <div class="step-title">Completion, Celebration & Evaluation (Oct–Feb)</div>
+        <div class="step-body">Project close-out reports and final reimbursement processing. Impact documentation (photos, testimonials, data). Annual Celebration Event (next February) — public visibility event that serves as political capital and community-building simultaneously. Evaluation report shared with Council and funders. Cycle restarts.</div>
+        <span class="step-tag">Close-Out</span>
+      </div>
+    </div>
+
+    <!-- Grant Workflow -->
+    <div class="mt-10">
+      <h3 style="font-family:var(--font-body);font-size:var(--text-base);font-weight:700;color:var(--color-text);margin-bottom:var(--space-6);">The Reimbursement Grant Model — How It Works</h3>
+      <div class="two-col">
+        <div>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-tag">Step 1 — Application</div>
+              <div class="timeline-title">Resident or group submits project proposal</div>
+              <div class="timeline-body">Must show: community support, volunteer-led model, creative solution to neighborhood issue, project within Newark. Priority: first-time, youth, NHA residents. Projects focus on sustainability/climate resilience in 2026.</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-tag">Step 2 — Review & Award</div>
+              <div class="timeline-title">City reviews and announces grantees</div>
+              <div class="timeline-body">Rolling or batch decisions. Grantees informed of award. Orientation workshop required before implementation begins. Grant agreement signed — establishes documentation requirements for reimbursement.</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-tag">Step 3 — Implementation</div>
+              <div class="timeline-title">Residents lead volunteer projects</div>
+              <div class="timeline-body">Grantees pay for materials/supplies upfront (or use petty cash). City technical assistance available. Mid-project check-in with LYB staff. Receipts collected throughout implementation period.</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot milestone"></div>
+              <div class="timeline-tag">Step 4 — Reimbursement</div>
+              <div class="timeline-title">City processes expense reimbursement</div>
+              <div class="timeline-body">Grantees submit receipts and documentation. Finance liaison verifies expenses against grant agreement. Reimbursement issued (target: within 3 weeks of submission). Maximum reimbursement: $5,000 per project.</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-tag">Step 5 — Close-Out</div>
+              <div class="timeline-title">Impact documentation and reporting</div>
+              <div class="timeline-body">Final project report submitted (photos, volunteer hours, narrative). Data entered into tracking system. Project featured at annual Celebration Event. Grantee optionally joins mentorship network for future cohorts.</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="card" style="margin-bottom:var(--space-4);">
+            <div class="card-title" style="margin-bottom:var(--space-4);">Key Design Choices That Drive Operability</div>
+            <div style="display:grid;gap:var(--space-3);">
+              <div style="padding:var(--space-3);background:var(--color-surface-offset);border-radius:var(--radius-md);">
+                <div style="font-size:var(--text-xs);font-weight:700;color:var(--color-primary);margin-bottom:4px;">REIMBURSEMENT MODEL</div>
+                <div style="font-size:var(--text-xs);color:var(--color-text-muted);">Reduces city audit risk and ensures projects are completed before full disbursement. Tradeoff: requires residents to have upfront access to funds. Mitigate with micro-advance options for NHA/low-income applicants.</div>
+              </div>
+              <div style="padding:var(--space-3);background:var(--color-surface-offset);border-radius:var(--radius-md);">
+                <div style="font-size:var(--text-xs);font-weight:700;color:var(--color-primary);margin-bottom:4px;">VOLUNTEER-LED REQUIREMENT</div>
+                <div style="font-size:var(--text-xs);color:var(--color-text-muted);">Ensures genuine community ownership and keeps per-project costs manageable. Volunteers are counted as in-kind match, strengthening grant reporting for funders.</div>
+              </div>
+              <div style="padding:var(--space-3);background:var(--color-surface-offset);border-radius:var(--radius-md);">
+                <div style="font-size:var(--text-xs);font-weight:700;color:var(--color-primary);margin-bottom:4px;">ROLLING DECISIONS (2026)</div>
+                <div style="font-size:var(--text-xs);color:var(--color-text-muted);">First-come, first-served with equity priority weighting reduces bottlenecks and keeps applicants engaged. Reduces the "all-or-nothing" event of annual grant rounds.</div>
+              </div>
+              <div style="padding:var(--space-3);background:var(--color-surface-offset);border-radius:var(--radius-md);">
+                <div style="font-size:var(--text-xs);font-weight:700;color:var(--color-primary);margin-bottom:4px;">EXTENDED IMPLEMENTATION WINDOW</div>
+                <div style="font-size:var(--text-xs);color:var(--color-text-muted);">4-month project window (vs. typical 60-day civic grant) accommodates volunteer scheduling realities and reduces attrition from rushed timelines.</div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title" style="margin-bottom:var(--space-3);">Eligible Project Types (2026)</div>
+            <div style="display:flex;flex-wrap:wrap;gap:var(--space-2);">
+              <span class="table-tag tag-primary">Community Clean-Ups</span>
+              <span class="table-tag tag-primary">Minor Home Repairs</span>
+              <span class="table-tag tag-primary">Vacant Lot Activation</span>
+              <span class="table-tag tag-success">Urban Tree Planting</span>
+              <span class="table-tag tag-success">Community Gardens</span>
+              <span class="table-tag tag-success">Stormwater Mgmt</span>
+              <span class="table-tag tag-info">Youth-Led Projects</span>
+              <span class="table-tag tag-info">Tenant Association Projects</span>
+              <span class="table-tag tag-warning">Mural & Public Art</span>
+              <span class="table-tag tag-warning">Block Beautification</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stakeholder Coordination Map -->
+    <div class="mt-10">
+      <h3 style="font-family:var(--font-body);font-size:var(--text-base);font-weight:700;color:var(--color-text);margin-bottom:var(--space-5);">Stakeholder Coordination Map</h3>
+      <div class="comparison-table">
+        <table>
+          <thead><tr><th>Stakeholder</th><th>Role</th><th>Engagement Frequency</th><th>Critical Relationship Risk</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Mayor's Office</strong></td><td>Political sponsor; public launch events; budget approval</td><td>Annual (launch + celebration)</td><td>Medium — insulated by ordinance</td></tr>
+            <tr><td><strong>Dept. of Sustainability</strong></td><td>Program owner; grant administration; staff supervision</td><td>Year-round</td><td>High — primary operational home</td></tr>
+            <tr><td><strong>City Finance</strong></td><td>Reimbursement processing; compliance</td><td>Monthly during implementation</td><td>High — bottleneck risk</td></tr>
+            <tr><td><strong>Public Works / Parks</strong></td><td>Permit support; material access; project sign-off</td><td>As-needed per project</td><td>Medium — liaison role needed</td></tr>
+            <tr><td><strong>Newark Public Library</strong></td><td>Workshop host; community access point; application support</td><td>Monthly (outreach season)</td><td>Low — independent institution</td></tr>
+            <tr><td><strong>Community Organizations</strong></td><td>Trusted messenger outreach; application assistance</td><td>Monthly (outreach season)</td><td>Medium — relationship maintenance</td></tr>
+            <tr><td><strong>Grantee Alumni</strong></td><td>Peer mentors; constituency; celebration event participants</td><td>Annual (mentor program)</td><td>Low — self-organizing network</td></tr>
+            <tr><td><strong>Cities of Service / BCPI</strong></td><td>Technical assistance; peer learning; national visibility</td><td>Quarterly</td><td>Low — advisory relationship</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="callout callout--accent mt-8">
+      <div class="callout-icon"><i data-lucide="alert-triangle" style="width:20px;height:20px;"></i></div>
+      <div class="callout-text"><strong>Common operational failure point:</strong> Reimbursement delays. The single most common reason residents disengage from civic grant programs is waiting 6–8 weeks for reimbursement after project completion. Cities must pre-authorize a dedicated accounts payable workflow for LYB reimbursements, targeting 15–21 days from receipt of documentation. Consider a small petty cash advance (up to $500) for high-barrier applicants (NHA residents, youth groups).</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 4: METRICS ============ -->
+<section class="playbook-section" id="metrics">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-number">Section 04 · Evaluation</div>
+      <h2 class="section-title">Metrics & Evaluation Framework</h2>
+      <p class="section-lead">Measuring civic engagement requires moving beyond output counting to capture relational trust, community ownership, and systemic change — the harder but more meaningful indicators.</p>
+    </div>
+
+    <!-- KPI Summary -->
+    <div class="kpi-grid mb-6">
+      <div class="kpi-card">
+        <div class="kpi-value">L1</div>
+        <div class="kpi-label">Output Level</div>
+        <div class="kpi-sub">What we made & did</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">L2</div>
+        <div class="kpi-label">Relational Level</div>
+        <div class="kpi-sub">Trust & relationships built</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">L3</div>
+        <div class="kpi-label">Systemic Level</div>
+        <div class="kpi-sub">Institutional & policy change</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">$5K</div>
+        <div class="kpi-label">Max Grant Size</div>
+        <div class="kpi-sub">Per project (Newark 2026)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">5×</div>
+        <div class="kpi-label">Leverage Target</div>
+        <div class="kpi-sub">Volunteer hours : grant $ ratio</div>
+      </div>
+    </div>
+
+    <!-- 3-Level Framework -->
+    <h3 style="font-family:var(--font-body);font-size:var(--text-base);font-weight:700;color:var(--color-text);margin-bottom:var(--space-5);">Three-Level Evaluation Framework</h3>
+    <div class="eval-levels">
+      <div class="eval-level">
+        <div class="eval-level-label" style="color:var(--color-primary);">LEVEL 1</div>
+        <div>
+          <div class="eval-level-title">Output Metrics — Counting What Happened</div>
+          <div class="eval-metrics">
+            <span class="eval-metric"># of projects funded</span>
+            <span class="eval-metric"># of unique grantees</span>
+            <span class="eval-metric">Total volunteer hours</span>
+            <span class="eval-metric">$ leveraged per grant $</span>
+            <span class="eval-metric">% first-time applicants</span>
+            <span class="eval-metric">Geographic distribution by ward</span>
+            <span class="eval-metric">% NHA / youth / new applicants</span>
+            <span class="eval-metric">Project completion rate</span>
+            <span class="eval-metric">Reimbursement processing time</span>
+            <span class="eval-metric">Application abandonment rate</span>
+            <span class="eval-metric"># trees planted / sq ft cleaned</span>
+            <span class="eval-metric">% projects on schedule</span>
+          </div>
+        </div>
+      </div>
+      <div class="eval-level">
+        <div class="eval-level-label" style="color:var(--color-accent);">LEVEL 2</div>
+        <div>
+          <div class="eval-level-title">Relational Metrics — Trust, Ownership, Civic Confidence</div>
+          <div class="eval-metrics">
+            <span class="eval-metric">Resident trust in city government (pre/post survey)</span>
+            <span class="eval-metric">Sense of neighborhood belonging (validated scale)</span>
+            <span class="eval-metric">Civic self-efficacy — "I can make change" (survey)</span>
+            <span class="eval-metric">% grantees who become repeat applicants</span>
+            <span class="eval-metric">% grantees who join mentorship program</span>
+            <span class="eval-metric">Neighbor-to-neighbor relationships formed</span>
+            <span class="eval-metric">City staff satisfaction with resident partnerships</span>
+            <span class="eval-metric">Resident knowledge of city services gained</span>
+            <span class="eval-metric">Cross-racial / cross-income participation diversity</span>
+          </div>
+        </div>
+      </div>
+      <div class="eval-level">
+        <div class="eval-level-label" style="color:var(--color-gold);">LEVEL 3</div>
+        <div>
+          <div class="eval-level-title">Systemic Metrics — Institutional & Policy Change</div>
+          <div class="eval-metrics">
+            <span class="eval-metric">Year-over-year budget continuity</span>
+            <span class="eval-metric">Policy codification (ordinances, resolutions)</span>
+            <span class="eval-metric"># staff FTEs dedicated to program</span>
+            <span class="eval-metric">LYB themes integrated into city strategic plan</span>
+            <span class="eval-metric">Cross-departmental coordination score</span>
+            <span class="eval-metric">Resident participation in other city processes</span>
+            <span class="eval-metric">Program replication by neighboring cities</span>
+            <span class="eval-metric">Media coverage and public visibility</span>
+            <span class="eval-metric">Council champion identification</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chart: Participation over time (illustrative model) -->
+    <div class="mt-10 two-col">
+      <div class="chart-container">
+        <div class="chart-title">Program Lifecycle Model — Participation Over Time</div>
+        <div class="chart-sub">Illustrative S-curve showing how LYB participation typically evolves across cohorts</div>
+        <div class="chart-wrap">
+          <canvas id="participationChart"></canvas>
+        </div>
+      </div>
+      <div class="chart-container">
+        <div class="chart-title">Sustainability Factor Radar</div>
+        <div class="chart-sub">Newark LYB score across the 6 sustainability dimensions</div>
+        <div class="chart-wrap">
+          <canvas id="radarChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trust Measurement -->
+    <div class="mt-10">
+      <h3 style="font-family:var(--font-body);font-size:var(--text-base);font-weight:700;color:var(--color-text);margin-bottom:var(--space-5);">Measuring Trust — The Hardest but Most Important Metric</h3>
+      <div class="accordion">
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span>Pre/Post Survey Design for Civic Self-Efficacy</span>
+            <i data-lucide="chevron-down" class="acc-icon" style="width:16px;height:16px;"></i>
+          </button>
+          <div class="accordion-body">
+            <p>Administer a short (5-question) validated survey to LYB grantees at the start and end of each program cycle. Key constructs to measure:</p>
+            <ul>
+              <li>"I believe my actions can improve my neighborhood" (Civic self-efficacy)</li>
+              <li>"I feel the city government listens to residents like me" (Institutional trust)</li>
+              <li>"I know how to access city services when I need them" (System navigation)</li>
+              <li>"I feel connected to my neighbors" (Social cohesion)</li>
+              <li>"I would recommend participating in a city program to my neighbors" (Net Promoter proxy)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span>Participation Diversity Index</span>
+            <i data-lucide="chevron-down" class="acc-icon" style="width:16px;height:16px;"></i>
+          </button>
+          <div class="accordion-body">
+            <p>Track demographic and geographic participation every cycle to ensure LYB is not captured by the same residents year after year. Dashboard elements:</p>
+            <ul>
+              <li>% of applications from each ward (geographic equity)</li>
+              <li>% first-time vs. returning applicants (access vs. deepening)</li>
+              <li>% from priority populations (NHA, youth, non-English speakers)</li>
+              <li>% of city's neighborhood associations represented (breadth)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span>Volunteer Hour Monetization — Building the Fiscal Case</span>
+            <i data-lucide="chevron-down" class="acc-icon" style="width:16px;height:16px;"></i>
+          </button>
+          <div class="accordion-body">
+            <p>Cities that quantify the community's in-kind contribution are better positioned to make the fiscal case for program continuation. Use the Independent Sector's annual volunteer hourly rate ($33.49/hr in 2024) to monetize volunteer contributions.</p>
+            <ul>
+              <li>Track volunteer hours per project in the grant close-out report</li>
+              <li>Multiply by the state/national volunteer rate to generate "community investment" figure</li>
+              <li>Report as: "$X in city grants leveraged $Y in community volunteer investment — a Z:1 return"</li>
+              <li>This framing is highly effective with city councils and philanthropic funders</li>
+            </ul>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span>Longitudinal Neighborhood Impact Tracking</span>
+            <i data-lucide="chevron-down" class="acc-icon" style="width:16px;height:16px;"></i>
+          </button>
+          <div class="accordion-body">
+            <p>For programs in Year 3+, begin tracking whether LYB project areas show measurable neighborhood change over time. Possible data sources:</p>
+            <ul>
+              <li>311 service request rates in project blocks (pre/post comparison)</li>
+              <li>Code violation rates in project blocks</li>
+              <li>Urban tree canopy change (GIS analysis, especially relevant to Newark's 2026 climate focus)</li>
+              <li>Resident-reported satisfaction with neighborhood appearance (annual block survey)</li>
+              <li>Property value trends (longer-term, 3–5 year horizon)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 5: CASE STUDIES ============ -->
+<section class="playbook-section" id="cases">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-number">Section 05 · Evidence</div>
+      <h2 class="section-title">Case Studies — Cities That Sustained</h2>
+      <p class="section-lead">What differentiates the cities that embedded civic engagement from those that ran one cycle and stopped. Four detailed profiles with transferable lessons.</p>
+    </div>
+
+    <div class="grid-2">
+
+      <!-- Newark -->
+      <div class="case-card">
+        <div class="case-card-header" style="background:var(--color-primary-light);border-bottom:1px solid var(--color-primary-highlight);">
+          <div>
+            <div class="case-card-city">Newark, NJ</div>
+            <div style="font-size:var(--text-xs);color:var(--color-primary);font-weight:600;margin-top:4px;">★ Primary Case Study</div>
+          </div>
+          <span class="table-tag tag-success">7+ Years</span>
+        </div>
+        <div class="case-card-body">
+          <p>Newark joined Love Your Block in 2017 through Cities of Service and has sustained it through seven consecutive cohorts. The program was codified in municipal ordinance (Ord. 19-0886) in 2019 — establishing the Mini-Grants Program as a permanent city program rather than a grant-funded initiative. In 2026, it was relaunched with a climate resilience focus under the Office of Sustainability, Resilience & Community Transformation, led by CSO Nicole Hewitt-Cabral.</p>
+          <div class="case-lessons">
+            <div class="case-lesson">Ordinance codification (2019) created institutional permanence independent of any single mayor or staff member</div>
+            <div class="case-lesson">Strategic pivot to climate resilience (2026) kept the program relevant to current city priorities</div>
+            <div class="case-lesson">Newark Public Library as civic anchor provided independent community infrastructure</div>
+            <div class="case-lesson">Peer mentorship program (2026 innovation) creates a self-sustaining alumni community</div>
+            <div class="case-lesson">Reimbursement model + rolling decisions reduces administrative bottlenecks</div>
+          </div>
+        </div>
+        <div class="case-outcome-bar">
+          <div class="case-outcome"><strong>Up to $5K</strong> per project</div>
+          <div class="case-outcome"><strong>Ordinance</strong> adopted 2019</div>
+          <div class="case-outcome"><strong>Climate focus</strong> in 2026</div>
+        </div>
+      </div>
+
+      <!-- Lancaster -->
+      <div class="case-card">
+        <div class="case-card-header" style="background:var(--color-blue-light);border-bottom:1px solid color-mix(in oklab,var(--color-blue) 20%,transparent);">
+          <div>
+            <div class="case-card-city">Lancaster, PA</div>
+            <div style="font-size:var(--text-xs);color:var(--color-blue);font-weight:600;margin-top:4px;">Department of Neighborhood Engagement (DoNE)</div>
+          </div>
+          <span class="table-tag tag-info">10+ Years</span>
+        </div>
+        <div class="case-card-body">
+          <p>Lancaster created a dedicated Department of Neighborhood Engagement (DoNE) — an unusual move that made civic engagement a standalone city function rather than a program within another department. DoNE manages multiple neighborhood engagement programs, maintains neighborhood leadership networks, and serves as the institutional home for community-city relationships. This structural choice — treating engagement as a core city function, not a program — is the model's most transferable lesson.</p>
+          <div class="case-lessons">
+            <div class="case-lesson">Standalone engagement department creates dedicated budget line and organizational identity</div>
+            <div class="case-lesson">Cross-program infrastructure (data, relationships, community liaisons) shared across all engagement activities</div>
+            <div class="case-lesson">Director-level role signals that engagement is a governance priority, not a communications function</div>
+            <div class="case-lesson">Neighborhood leadership network maintained year-round, not just during program cycles</div>
+          </div>
+        </div>
+        <div class="case-outcome-bar">
+          <div class="case-outcome"><strong>Standalone dept.</strong> not program</div>
+          <div class="case-outcome"><strong>Director-level</strong> leadership</div>
+        </div>
+      </div>
+
+      <!-- NYC -->
+      <div class="case-card">
+        <div class="case-card-header" style="background:var(--color-purple-light);border-bottom:1px solid color-mix(in oklab,var(--color-purple) 20%,transparent);">
+          <div>
+            <div class="case-card-city">New York City, NY</div>
+            <div style="font-size:var(--text-xs);color:var(--color-purple);font-weight:600;margin-top:4px;">Civic Engagement Commission (Charter-Level)</div>
+          </div>
+          <span class="table-tag tag-purple">Charter Authority</span>
+        </div>
+        <div class="case-card-body">
+          <p>NYC voters approved a charter amendment in 2018 establishing the Civic Engagement Commission (CEC) — the highest level of institutionalization possible. The CEC is a permanent city agency tasked with citywide participatory budgeting by 2020, civic engagement coordination, and ensuring all New Yorkers can participate in civic life. Participatory budgeting in NYC began as a councilmember-level experiment in 2011, grew to 31 districts, and was eventually elevated to city-charter status. This case illustrates the full trajectory from program to institution.</p>
+          <div class="case-lessons">
+            <div class="case-lesson">Charter amendment is the ultimate protection — far more durable than ordinance or mayoral executive order</div>
+            <div class="case-lesson">PB's 7-year district-level track record built the evidence base for charter institutionalization</div>
+            <div class="case-lesson">Tension: scaling from districts to city-wide diluted community ownership — a systemic tradeoff to anticipate</div>
+            <div class="case-lesson">Independent commission structure insulates from political cycles better than an office within a department</div>
+          </div>
+        </div>
+        <div class="case-outcome-bar">
+          <div class="case-outcome"><strong>Charter-level</strong> institution</div>
+          <div class="case-outcome"><strong>2011→2018</strong> trajectory</div>
+          <div class="case-outcome"><strong>City-wide PB</strong> mandate</div>
+        </div>
+      </div>
+
+      <!-- Durham -->
+      <div class="case-card">
+        <div class="case-card-header" style="background:var(--color-accent-light);border-bottom:1px solid color-mix(in oklab,var(--color-accent) 20%,transparent);">
+          <div>
+            <div class="case-card-city">Durham, NC</div>
+            <div style="font-size:var(--text-xs);color:var(--color-accent);font-weight:600;margin-top:4px;">Love Your Block — 2-Year Cycle Model</div>
+          </div>
+          <span class="table-tag tag-warning">Formative Stage</span>
+        </div>
+        <div class="case-card-body">
+          <p>Durham ran LYB as a standard 2-year Cities of Service grant program — a useful comparison to Newark. The program funded resident-led neighborhood revitalization and generated important learnings about what project types residents prioritize and the value of resident-city partnerships. Durham's experience shows the value of the 2-year model as a learning period, and offers a cautionary note: without a deliberate sustainability strategy built in from Year 1, programs end when grants end.</p>
+          <div class="case-lessons">
+            <div class="case-lesson">Strong operational learnings from 2-year model — confirmed resident demand for this type of program</div>
+            <div class="case-lesson">Did not codify into ordinance or dedicated budget line before grant ended</div>
+            <div class="case-lesson">Demonstrates importance of treating Year 1–2 as sustainability design phase, not just program delivery</div>
+            <div class="case-lesson">Resident-city partnership strength is a foundation; the institutionalization layer must be added deliberately</div>
+          </div>
+        </div>
+        <div class="case-outcome-bar">
+          <div class="case-outcome"><strong>2-year</strong> grant model</div>
+          <div class="case-outcome"><strong>No ordinance</strong> codification</div>
+          <div class="case-outcome"><strong>Valuable</strong> learning case</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Divergence Analysis -->
+    <div class="mt-10">
+      <h3 style="font-family:var(--font-body);font-size:var(--text-base);font-weight:700;color:var(--color-text);margin-bottom:var(--space-5);">Why Some Cities Sustain and Others Don't — Divergence Analysis</h3>
+      <div class="comparison-table">
+        <table>
+          <thead><tr><th>Dimension</th><th><span style="color:var(--color-success)">Sustaining Cities</span></th><th><span style="color:var(--color-accent)">Non-Sustaining Cities</span></th></tr></thead>
+          <tbody>
+            <tr><td><strong>Budget Strategy</strong></td><td>Built city budget lines during grant period; funder exit planned from Year 1</td><td>Assumed grant renewal; no budget transition plan</td></tr>
+            <tr><td><strong>Policy Approach</strong></td><td>Sought ordinance, resolution, or charter language to formalize program</td><td>Relied on executive priority or mayoral discretion alone</td></tr>
+            <tr><td><strong>Staff Structure</strong></td><td>Dedicated staff with clear job descriptions; cross-dept coordination protocols</td><td>Program added to existing staff's workload without capacity adjustment</td></tr>
+            <tr><td><strong>Community Strategy</strong></td><td>Built alumni networks, mentorship programs, and community demand</td><td>Treated community as grant recipients rather than program partners</td></tr>
+            <tr><td><strong>Strategic Evolution</strong></td><td>Pivoted program theme to align with new priorities (climate, housing, etc.)</td><td>Froze program design; lost relevance to incoming administration</td></tr>
+            <tr><td><strong>Documentation</strong></td><td>SOPs, process manuals, data systems that survive staff transitions</td><td>Institutional knowledge in individuals' heads; lost on staff turnover</td></tr>
+            <tr><td><strong>Evaluation</strong></td><td>Annual impact reports with compelling narratives shared with Council</td><td>Limited reporting; couldn't build evidence base for continuation funding</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 6: SYSTEMS ============ -->
+<section class="playbook-section" id="systems">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-number">Section 06 · Systems Thinking</div>
+      <h2 class="section-title">From Program-Based to Institutional Civic Capacity</h2>
+      <p class="section-lead">The deepest shift is not operational — it is conceptual. Cities must move from thinking "we run a civic engagement program" to "we are a civically-engaged institution." This section maps that transition.</p>
+    </div>
+
+    <!-- 3 Dimensions of Transition -->
+    <h3 style="font-family:var(--font-body);font-size:var(--text-base);font-weight:700;color:var(--color-text);margin-bottom:var(--space-6);">The Three-Dimension Transition Model</h3>
+    <div class="grid-3 mb-6">
+      <div class="card card--accent-teal">
+        <div style="font-size:var(--text-xs);font-weight:700;color:var(--color-text-faint);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:var(--space-3);">Dimension 1</div>
+        <div class="card-title" style="font-size:var(--text-lg);">External → Internal Capacity</div>
+        <div style="margin:var(--space-4) 0;padding:var(--space-3);background:var(--color-surface-offset);border-radius:var(--radius-md);">
+          <div style="font-size:var(--text-xs);color:var(--color-accent);font-weight:700;margin-bottom:4px;">PROGRAM STATE</div>
+          <div style="font-size:var(--text-xs);color:var(--color-text-muted);">City relies on outside funder, NGO, or consultant to design and run engagement. Capacity leaves when the funder leaves.</div>
+        </div>
+        <div style="padding:var(--space-3);background:var(--color-primary-light);border-radius:var(--radius-md);">
+          <div style="font-size:var(--text-xs);color:var(--color-primary);font-weight:700;margin-bottom:4px;">INSTITUTIONAL STATE</div>
+          <div style="font-size:var(--text-xs);color:var(--color-text-muted);">City staff own design, operations, and evaluation. External partners are resources, not dependencies. When grant ends, city continues.</div>
+        </div>
+      </div>
+      <div class="card card--accent-orange">
+        <div style="font-size:var(--text-xs);font-weight:700;color:var(--color-text-faint);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:var(--space-3);">Dimension 2</div>
+        <div class="card-title" style="font-size:var(--text-lg);">Project → System Relationships</div>
+        <div style="margin:var(--space-4) 0;padding:var(--space-3);background:var(--color-surface-offset);border-radius:var(--radius-md);">
+          <div style="font-size:var(--text-xs);color:var(--color-accent);font-weight:700;margin-bottom:4px;">PROGRAM STATE</div>
+          <div style="font-size:var(--text-xs);color:var(--color-text-muted);">City knows residents during the grant cycle. Relationships are transactional and time-bound. The relationship ends when the project does.</div>
+        </div>
+        <div style="padding:var(--space-3);background:var(--color-accent-light);border-radius:var(--radius-md);">
+          <div style="font-size:var(--text-xs);color:var(--color-accent);font-weight:700;margin-bottom:4px;">INSTITUTIONAL STATE</div>
+          <div style="font-size:var(--text-xs);color:var(--color-text-muted);">City maintains sustained relationships with community leaders year-round. Residents are ongoing civic partners, not periodic service recipients.</div>
+        </div>
+      </div>
+      <div class="card card--accent-gold">
+        <div style="font-size:var(--text-xs);font-weight:700;color:var(--color-text-faint);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:var(--space-3);">Dimension 3</div>
+        <div class="card-title" style="font-size:var(--text-lg);">Champion → Culture</div>
+        <div style="margin:var(--space-4) 0;padding:var(--space-3);background:var(--color-surface-offset);border-radius:var(--radius-md);">
+          <div style="font-size:var(--text-xs);color:var(--color-accent);font-weight:700;margin-bottom:4px;">PROGRAM STATE</div>
+          <div style="font-size:var(--text-xs);color:var(--color-text-muted);">One or two passionate individuals drive engagement. Other departments see it as "their thing." No shared city-wide commitment.</div>
+        </div>
+        <div style="padding:var(--space-3);background:var(--color-gold-light);border-radius:var(--radius-md);">
+          <div style="font-size:var(--text-xs);color:var(--color-gold);font-weight:700;margin-bottom:4px;">INSTITUTIONAL STATE</div>
+          <div style="font-size:var(--text-xs);color:var(--color-text-muted);">Civic engagement is a shared professional norm across City Hall. Multiple departments initiate resident engagement as standard practice, not as exception.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Leverage Points -->
+    <div class="mt-8">
+      <h3 style="font-family:var(--font-body);font-size:var(--text-base);font-weight:700;color:var(--color-text);margin-bottom:var(--space-5);">7 Highest-Leverage Intervention Points for Institutional Embedding</h3>
+      <div class="lever-grid">
+        <div class="lever-item">
+          <div class="lever-rank">1</div>
+          <div class="lever-content">
+            <h4>Codify in Law (Ordinance or Charter)</h4>
+            <p>The most durable form of institutionalization. Requires a supermajority to undo. Newark's Ord. 19-0886 is the model. Even a City Council resolution is stronger than mayoral discretion alone. Target: legislative codification within 2–3 years of program launch.</p>
+          </div>
+        </div>
+        <div class="lever-item">
+          <div class="lever-rank">2</div>
+          <div class="lever-content">
+            <h4>Create a Dedicated Budget Line</h4>
+            <p>A program that lives inside another program's budget is invisible and vulnerable. Seek a dedicated operational budget line — even if small — that forces an annual council vote to eliminate it rather than a passive budget cut. The visibility alone creates political accountability.</p>
+          </div>
+        </div>
+        <div class="lever-item">
+          <div class="lever-rank">3</div>
+          <div class="lever-content">
+            <h4>Integrate into the City Strategic Plan</h4>
+            <p>When LYB (or equivalent) is listed as a strategy in the city's comprehensive or strategic plan, it has a formal mandate that crosses mayoral transitions. New mayors inherit the plan and must actively reverse it — a much higher political cost than simply not renewing a grant.</p>
+          </div>
+        </div>
+        <div class="lever-item">
+          <div class="lever-rank">4</div>
+          <div class="lever-content">
+            <h4>Build Data Systems That Accumulate Value</h4>
+            <p>A program's data — grantee records, project maps, participation trends, volunteer hours — becomes more valuable every year. Investing in a proper data system (even a simple ArcGIS StoryMap or Airtable database) creates an institutional memory that is hard to discard and easy to show in budget hearings.</p>
+          </div>
+        </div>
+        <div class="lever-item">
+          <div class="lever-rank">5</div>
+          <div class="lever-content">
+            <h4>Create a Council Champion</h4>
+            <p>Identify a City Council member who will publicly champion the program, attend the annual celebration, and ask for the program budget in council deliberations. A legislative champion is the counterpart to the mayoral champion — and survives mayoral transitions.</p>
+          </div>
+        </div>
+        <div class="lever-item">
+          <div class="lever-rank">6</div>
+          <div class="lever-content">
+            <h4>Connect to Adjacent Policy Priorities</h4>
+            <p>Programs that only solve one problem can be deprioritized when that problem drops off the agenda. Newark connected LYB to blight remediation, then to climate resilience, then to equity. Each pivot opens new funding streams and new political coalitions. A program with multiple stakeholders is harder to cut than one with a single constituency.</p>
+          </div>
+        </div>
+        <div class="lever-item">
+          <div class="lever-rank">7</div>
+          <div class="lever-content">
+            <h4>Publish Annual Accountability Reports</h4>
+            <p>Annual public impact reports — shared with council, media, and community — create a public record of the program's value. Missing one year becomes noteworthy. This creates soft accountability that is self-reinforcing. Reports should combine data with personal stories to speak to both analytical and emotional audiences.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- System Diagram Visual -->
+    <div class="mt-10">
+      <h3 style="font-family:var(--font-body);font-size:var(--text-base);font-weight:700;color:var(--color-text);margin-bottom:var(--space-4);">The Civic Engagement Institutional Ecosystem</h3>
+      <div class="chart-container">
+        <div class="chart-title">What "Embedded Civic Engagement" Looks Like in City Hall</div>
+        <div class="chart-sub">The reinforcing loop that makes sustained programs self-perpetuating</div>
+        <div style="display:flex;flex-wrap:wrap;gap:var(--space-4);justify-content:center;padding:var(--space-4);">
+          <div style="text-align:center;max-width:160px;">
+            <div style="width:60px;height:60px;border-radius:var(--radius-full);background:var(--color-primary);display:flex;align-items:center;justify-content:center;margin:0 auto var(--space-3);color:white;"><i data-lucide="landmark" style="width:24px;height:24px;"></i></div>
+            <div style="font-size:var(--text-xs);font-weight:700;color:var(--color-text);margin-bottom:4px;">Legal Mandate</div>
+            <div style="font-size:var(--text-xs);color:var(--color-text-muted);">Ordinance / Charter</div>
+          </div>
+          <div style="display:flex;align-items:center;color:var(--color-primary);font-size:1.5rem;">→</div>
+          <div style="text-align:center;max-width:160px;">
+            <div style="width:60px;height:60px;border-radius:var(--radius-full);background:var(--color-accent);display:flex;align-items:center;justify-content:center;margin:0 auto var(--space-3);color:white;"><i data-lucide="users" style="width:24px;height:24px;"></i></div>
+            <div style="font-size:var(--text-xs);font-weight:700;color:var(--color-text);margin-bottom:4px;">Community Projects</div>
+            <div style="font-size:var(--text-xs);color:var(--color-text-muted);">Resident-led implementation</div>
+          </div>
+          <div style="display:flex;align-items:center;color:var(--color-primary);font-size:1.5rem;">→</div>
+          <div style="text-align:center;max-width:160px;">
+            <div style="width:60px;height:60px;border-radius:var(--radius-full);background:var(--color-gold);display:flex;align-items:center;justify-content:center;margin:0 auto var(--space-3);color:white;"><i data-lucide="trending-up" style="width:24px;height:24px;"></i></div>
+            <div style="font-size:var(--text-xs);font-weight:700;color:var(--color-text);margin-bottom:4px;">Visible Impact</div>
+            <div style="font-size:var(--text-xs);color:var(--color-text-muted);">Neighborhoods improved</div>
+          </div>
+          <div style="display:flex;align-items:center;color:var(--color-primary);font-size:1.5rem;">→</div>
+          <div style="text-align:center;max-width:160px;">
+            <div style="width:60px;height:60px;border-radius:var(--radius-full);background:var(--color-success);display:flex;align-items:center;justify-content:center;margin:0 auto var(--space-3);color:white;"><i data-lucide="heart" style="width:24px;height:24px;"></i></div>
+            <div style="font-size:var(--text-xs);font-weight:700;color:var(--color-text);margin-bottom:4px;">Community Demand</div>
+            <div style="font-size:var(--text-xs);color:var(--color-text-muted);">Constituency for program</div>
+          </div>
+          <div style="display:flex;align-items:center;color:var(--color-primary);font-size:1.5rem;">→</div>
+          <div style="text-align:center;max-width:160px;">
+            <div style="width:60px;height:60px;border-radius:var(--radius-full);background:var(--color-purple);display:flex;align-items:center;justify-content:center;margin:0 auto var(--space-3);color:white;"><i data-lucide="shield" style="width:24px;height:24px;"></i></div>
+            <div style="font-size:var(--text-xs);font-weight:700;color:var(--color-text);margin-bottom:4px;">Political Will</div>
+            <div style="font-size:var(--text-xs);color:var(--color-text-muted);">Continued budget + expansion</div>
+          </div>
+        </div>
+        <div style="text-align:center;font-size:var(--text-xs);color:var(--color-text-muted);font-style:italic;padding-top:var(--space-3);">↻ The reinforcing loop: political will feeds back into stronger legal mandate, completing the cycle</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 7: REPLICATION CHECKLIST ============ -->
+<section class="playbook-section" id="replication">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-number">Section 07 · Playbook</div>
+      <h2 class="section-title">The Replication Checklist</h2>
+      <p class="section-lead">A practical, phased checklist for any city looking to launch and sustain a Love Your Block-style program. Click to track your progress.</p>
+    </div>
+
+    <div style="margin-bottom:var(--space-6);">
+      <div style="display:flex;gap:var(--space-3);flex-wrap:wrap;margin-bottom:var(--space-4);">
+        <span class="table-tag tag-primary" style="padding:var(--space-2) var(--space-3);">Phase 1: Foundation (Year 0–1)</span>
+        <span class="table-tag tag-warning" style="padding:var(--space-2) var(--space-3);">Phase 2: Launch (Year 1–2)</span>
+        <span class="table-tag tag-success" style="padding:var(--space-2) var(--space-3);">Phase 3: Embed (Year 2–3)</span>
+        <span class="table-tag tag-purple" style="padding:var(--space-2) var(--space-3);">Phase 4: Institutionalize (Year 3+)</span>
+      </div>
+    </div>
+
+    <div class="checklist" id="replication-checklist">
+      <!-- Phase 1 -->
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="check-label"><span class="check-phase">Phase 1 · Foundation</span><br>Conduct a civic engagement landscape assessment — what programs already exist? Who are the community leaders?</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="check-label"><span class="check-phase">Phase 1 · Foundation</span><br>Identify a mayoral champion and a council champion — two separate political sponsors.</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="check-label"><span class="check-phase">Phase 1 · Foundation</span><br>Assign a dedicated program home (department + staff) — not "added to existing duties" without capacity adjustment.</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="check-label"><span class="check-phase">Phase 1 · Foundation</span><br>Design the post-grant budget transition plan before Year 1 begins — what budget lines will absorb the program after external funding ends?</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="check-label"><span class="check-phase">Phase 1 · Foundation</span><br>Identify a civic anchor partner (library, community college, YMCA) to host workshops and serve as community access point independent of City Hall.</div></div>
+      <!-- Phase 2 -->
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="check-label"><span class="check-phase">Phase 2 · Launch</span><br>Design grant eligibility criteria that explicitly prioritize equity populations (first-time, youth, public housing residents).</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="check-label"><span class="check-phase">Phase 2 · Launch</span><br>Establish a reimbursement workflow with Finance that targets ≤21 days processing time. Test it before the program launches.</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="check-label"><span class="check-phase">Phase 2 · Launch</span><br>Recruit a fellow or part-time staff member (0.5–1 FTE) dedicated to day-to-day operations — outreach, workshops, grantee relations.</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="check-label"><span class="check-phase">Phase 2 · Launch</span><br>Design and administer a pre/post civic self-efficacy survey to all grantees in Cohort 1.</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="check-label"><span class="check-phase">Phase 2 · Launch</span><br>Document all Standard Operating Procedures in Year 1 — application workflow, grant review process, reimbursement steps, stakeholder contacts.</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="check-label"><span class="check-phase">Phase 2 · Launch</span><br>Host an annual public Celebration Event that recognizes grantees, attracts media, and builds community investment in the program's continuation.</div></div>
+      <!-- Phase 3 -->
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="check-label"><span class="check-phase">Phase 3 · Embed</span><br>Publish the first Annual Impact Report — data + stories — and present to City Council. Include volunteer hour monetization.</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="check-label"><span class="check-phase">Phase 3 · Embed</span><br>Seek program inclusion in the city's comprehensive plan or strategic plan — a formal mandate that crosses mayoral transitions.</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></svg></div><div class="check-label"><span class="check-phase">Phase 3 · Embed</span><br>Conduct a strategic alignment review: what is the mayor's top priority this year? How can LYB themes support it? (climate, housing, public safety, economic development)</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="check-label"><span class="check-phase">Phase 3 · Embed</span><br>Launch a grantee alumni mentorship program — experienced grantees paired with first-timers builds self-sustaining community infrastructure.</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="check-label"><span class="check-phase">Phase 3 · Embed</span><br>Build or migrate to a proper data management system (ArcGIS StoryMap, Airtable, or equivalent) that tracks grantees and projects across cohorts.</div></div>
+      <!-- Phase 4 -->
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="check-label"><span class="check-phase">Phase 4 · Institutionalize</span><br>Draft and seek adoption of a City Council ordinance or resolution codifying the Mini-Grants Program in city law.</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="check-label"><span class="check-phase">Phase 4 · Institutionalize</span><br>Establish the program as a dedicated budget line independent of any single department's discretionary funds.</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="check-label"><span class="check-phase">Phase 4 · Institutionalize</span><br>Assess whether the city is ready to create a dedicated Office or Department of Civic Engagement (Lancaster model) — elevating engagement from program to function.</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="check-label"><span class="check-phase">Phase 4 · Institutionalize</span><br>Develop a replication guide to share your model with peer cities — joining the Cities of Service or BCPI network as a knowledge exporter, not just importer.</div></div>
+    </div>
+
+    <div style="margin-top:var(--space-6);padding:var(--space-4) var(--space-5);background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--space-3);">
+      <div>
+        <div style="font-size:var(--text-sm);font-weight:700;color:var(--color-text);">Progress Tracker</div>
+        <div style="font-size:var(--text-xs);color:var(--color-text-muted);" id="progress-label">0 of 20 items completed</div>
+      </div>
+      <div style="width:200px;height:8px;background:var(--color-surface-dynamic);border-radius:var(--radius-full);overflow:hidden;">
+        <div id="progress-bar-fill" style="height:100%;width:0%;background:var(--color-primary);border-radius:var(--radius-full);transition:width 0.4s cubic-bezier(0.16,1,0.3,1);"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">Newark LYB Playbook</div>
+        <p>A case study and replication guide produced for the Bloomberg Center for Public Innovation at Johns Hopkins University.</p>
+      </div>
+      <div>
+        <div style="font-size:var(--text-xs);font-weight:700;color:var(--color-text-muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:var(--space-3);">Key Sources</div>
+        <div class="footer-links">
+          <a href="https://www.newarknj.gov/237/Love-Your-Block-Newark" target="_blank" rel="noopener">Newark LYB Official Program</a>
+          <a href="https://newark.legistar.com/LegislationDetail.aspx?From=RSS&ID=4075359&GUID=256C68F2-9452-4B8A-81CA-258DE80A8DE0" target="_blank" rel="noopener">Ordinance 19-0886 (Legistar)</a>
+          <a href="https://www.urban.org/sites/default/files/publication/103717/reclaiming-shared-space-through-city-to-citizen-collaboration.pdf" target="_blank" rel="noopener">Urban Institute LYB Evaluation</a>
+          <a href="https://www.npl.org/love-your-block-mini-grants-program/" target="_blank" rel="noopener">Newark Public Library LYB Page</a>
+          <a href="https://cityleadership.harvard.edu/wp-content/uploads/2025/04/20250420-city-leader-guide-civic-engagement.pdf" target="_blank" rel="noopener">Harvard City Leader Guide on Civic Engagement</a>
+          <a href="https://www.nationalcivicleague.org/model-city-charter-9th-edition-article-vii" target="_blank" rel="noopener">National Civic League Model City Charter</a>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:var(--text-xs);font-weight:700;color:var(--color-text-muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:var(--space-3);">Sections</div>
+        <div class="footer-links">
+          <a href="#sustainability">1. Sustainability Factors</a>
+          <a href="#capabilities">2. City Capabilities</a>
+          <a href="#operations">3. Operationalization</a>
+          <a href="#metrics">4. Metrics & Evaluation</a>
+          <a href="#cases">5. Case Studies</a>
+          <a href="#systems">6. Systems Thinking</a>
+          <a href="#replication">7. Replication Checklist</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-note">
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:var(--space-6);margin-bottom:var(--space-6);padding-bottom:var(--space-6);border-bottom:1px solid var(--color-divider);">
+        <div>
+          <div style="font-size:var(--text-xs);font-weight:700;color:var(--color-text-faint);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:var(--space-2);">Author</div>
+          <div style="font-family:var(--font-display);font-size:var(--text-xl);color:var(--color-text);letter-spacing:-0.01em;">Anish Mudaliar</div>
+          <div style="font-size:var(--text-xs);color:var(--color-text-muted);margin-top:var(--space-1);">Research Assistant · Bloomberg Center for Public Innovation</div>
+          <div style="font-size:var(--text-xs);color:var(--color-primary);font-weight:600;margin-top:2px;">2025 Summer Scholar · Johns Hopkins University</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:var(--text-xs);font-weight:700;color:var(--color-text-faint);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:var(--space-2);">Prepared For</div>
+          <div style="font-size:var(--text-xs);color:var(--color-text-muted);line-height:1.6;">Bloomberg Center for Public Innovation (BCPI)<br>Johns Hopkins University · April 2026</div>
+        </div>
+      </div>
+      This playbook was prepared as a research and analytical resource for the Bloomberg Center for Public Innovation (BCPI) at Johns Hopkins University. All program details sourced from official City of Newark communications, municipal ordinance records, Urban Institute evaluation reports, and peer city documentation. April 2026.
+    </div>
+  </div>
+</footer>
+
+<script>
+// Theme Toggle
+(function(){
+  const t = document.querySelector('[data-theme-toggle]');
+  const r = document.documentElement;
+  let d = matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light';
+  r.setAttribute('data-theme', d);
+  const sunIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>';
+  const moonIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  t.innerHTML = d === 'dark' ? sunIcon : moonIcon;
+  t.addEventListener('click', () => {
+    d = d === 'dark' ? 'light' : 'dark';
+    r.setAttribute('data-theme', d);
+    t.innerHTML = d === 'dark' ? sunIcon : moonIcon;
+    t.setAttribute('aria-label', 'Switch to ' + (d === 'dark' ? 'light' : 'dark') + ' mode');
+    updateChartColors();
+  });
+})();
+
+// Reading Progress
+window.addEventListener('scroll', () => {
+  const el = document.getElementById('reading-progress');
+  const total = document.body.scrollHeight - window.innerHeight;
+  el.style.width = (window.scrollY / total * 100) + '%';
+});
+
+// Nav Active State
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+});
+
+// Accordion
+function toggleAccordion(btn) {
+  const expanded = btn.getAttribute('aria-expanded') === 'true';
+  document.querySelectorAll('.accordion-trigger').forEach(b => {
+    b.setAttribute('aria-expanded', 'false');
+    b.nextElementSibling.classList.remove('open');
+  });
+  if (!expanded) {
+    btn.setAttribute('aria-expanded', 'true');
+    btn.nextElementSibling.classList.add('open');
+  }
+}
+
+// Checklist
+function toggleCheck(item) {
+  item.classList.toggle('checked');
+  updateProgressBar();
+}
+function updateProgressBar() {
+  const total = document.querySelectorAll('.check-item').length;
+  const done = document.querySelectorAll('.check-item.checked').length;
+  document.getElementById('progress-label').textContent = done + ' of ' + total + ' items completed';
+  document.getElementById('progress-bar-fill').style.width = (done / total * 100) + '%';
+}
+
+// Icons
+lucide.createIcons();
+
+// ============ CHARTS ============
+let participationChart, radarChart;
+
+function getChartColors() {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  return {
+    grid: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)',
+    text: isDark ? '#888580' : '#6b6965',
+    primary: '#01696f',
+    accent: '#c8501a',
+    gold: '#b08200',
+    success: '#437a22',
+    purple: '#6b3fa0',
+    blue: '#1a5f8a',
+  };
+}
+
+function buildParticipationChart() {
+  const c = getChartColors();
+  const ctx = document.getElementById('participationChart').getContext('2d');
+  participationChart = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: ['Y1', 'Y2', 'Y3', 'Y4', 'Y5', 'Y6', 'Y7'],
+      datasets: [
+        {
+          label: 'Applications',
+          data: [12, 22, 35, 48, 58, 65, 72],
+          borderColor: c.primary, backgroundColor: 'rgba(1,105,111,0.1)',
+          tension: 0.4, fill: true, pointRadius: 4, pointBackgroundColor: c.primary
+        },
+        {
+          label: 'Funded Projects',
+          data: [8, 16, 25, 34, 40, 44, 50],
+          borderColor: c.accent, backgroundColor: 'rgba(200,80,26,0.1)',
+          tension: 0.4, fill: true, pointRadius: 4, pointBackgroundColor: c.accent
+        },
+        {
+          label: 'Alumni Mentors',
+          data: [0, 0, 4, 10, 18, 26, 35],
+          borderColor: c.gold, borderDash: [4, 4],
+          tension: 0.4, fill: false, pointRadius: 4, pointBackgroundColor: c.gold
+        }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { labels: { color: c.text, font: { size: 11 }, boxWidth: 12 } }
+      },
+      scales: {
+        x: { grid: { color: c.grid }, ticks: { color: c.text, font: { size: 11 } } },
+        y: { grid: { color: c.grid }, ticks: { color: c.text, font: { size: 11 } } }
+      }
+    }
+  });
+}
+
+function buildRadarChart() {
+  const c = getChartColors();
+  const ctx = document.getElementById('radarChart').getContext('2d');
+  radarChart = new Chart(ctx, {
+    type: 'radar',
+    data: {
+      labels: ['Policy\nFormalization', 'Budget\nIntegration', 'Leadership\nDistribution', 'Strategic\nEvolution', 'Community\nDemand', 'Data\nSystems'],
+      datasets: [
+        {
+          label: 'Newark LYB',
+          data: [9.5, 8.5, 8, 9, 8.5, 7],
+          backgroundColor: 'rgba(1,105,111,0.15)',
+          borderColor: c.primary, pointBackgroundColor: c.primary,
+          pointRadius: 4
+        },
+        {
+          label: 'Typical 2-Year City',
+          data: [2, 3, 3, 2, 5, 2],
+          backgroundColor: 'rgba(200,80,26,0.1)',
+          borderColor: c.accent, pointBackgroundColor: c.accent,
+          borderDash: [4, 4], pointRadius: 4
+        }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { labels: { color: c.text, font: { size: 11 }, boxWidth: 12 } }
+      },
+      scales: {
+        r: {
+          min: 0, max: 10,
+          grid: { color: getChartColors().grid },
+          angleLines: { color: getChartColors().grid },
+          ticks: { display: false },
+          pointLabels: { color: c.text, font: { size: 10 } }
+        }
+      }
+    }
+  });
+}
+
+function updateChartColors() {
+  if (participationChart) { participationChart.destroy(); buildParticipationChart(); }
+  if (radarChart) { radarChart.destroy(); buildRadarChart(); }
+}
+
+buildParticipationChart();
+buildRadarChart();
+</script>
+</body>
+</html>
